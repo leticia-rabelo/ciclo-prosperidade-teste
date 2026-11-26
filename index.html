@@ -1021,38 +1021,6 @@ body{
       <strong>Práticas</strong>
     </button>
   </div>
-
-  <div class="home-period-card">
-    <div class="home-period-top">
-      <div>
-        <div class="home-period-title">Pontuação do período</div>
-        <div class="home-period-score" id="home-period-score">0 pts</div>
-        <div class="home-period-sub">↑ Progresso construído pelas suas práticas</div>
-      </div>
-      <div class="home-period-chart" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
-    </div>
-
-    <div class="home-period-metrics">
-      <div class="home-period-metric">
-        <strong id="home-practices-count">0</strong>
-        <span>Práticas realizadas</span>
-      </div>
-      <div class="home-period-metric">
-        <strong id="home-goals-count">0</strong>
-        <span>Metas alcançadas</span>
-      </div>
-      <div class="home-period-metric">
-        <strong id="home-active-days">0</strong>
-        <span>Dias ativos</span>
-      </div>
-      <div class="home-period-metric">
-        <strong id="home-streak-days">0</strong>
-        <span>Dias seguidos</span>
-      </div>
-    </div>
-  </div>
 </section>
 
 
@@ -1086,7 +1054,6 @@ body{
   <div class="life-strip" id="project-life-strip"></div>
   <div class="section-row"><h2>Objetivos</h2><button class="add-btn" onclick="newObjective()">+ Novo</button></div>
   <div class="objective-list" id="project-objective-list"></div>
-  <div class="project-summary" id="project-summary"></div>
 </section>
 
 <!-- AREA -->
@@ -1382,11 +1349,9 @@ function renderProject(){
   const strip=document.getElementById("project-life-strip");if(!strip)return;
   strip.innerHTML=AREAS.map(a=>`<button class="life-icon-btn" onclick="openArea('${a}')"><img src="${AREA_IMAGES[a]}" alt="${a}"><span>${a}</span></button>`).join("");
   const all=document.getElementById("project-objective-list");
+  if(!all)return;
   const objs=db.objectives||[];
-  if(!objs.length) all.innerHTML=`<div class="empty"><strong>Nenhum objetivo cadastrado.</strong><p>Escolha uma área ou toque em + Novo.</p></div>`;
-  else all.innerHTML=objs.map(objectiveCard).join("");
-  const done=objs.filter(o=>o.done).length;
-  document.getElementById("project-summary").innerHTML=`<div class="line"><strong>Objetivos cadastrados</strong><span>${objs.length}</span></div><div class="line"><strong>Concluídos</strong><span>${done}</span></div><div class="line"><strong>Em andamento</strong><span>${objs.length-done}</span></div>`;
+  all.innerHTML=objs.length?objs.map(objectiveCard).join(""):"";
 }
 function objectiveCard(o){
   return `<article class="objective" onclick="editObjective('${o.id}')">
